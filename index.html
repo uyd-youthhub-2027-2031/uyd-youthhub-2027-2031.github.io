@@ -21,6 +21,9 @@ label{display:block;font-size:12px;font-weight:750;margin:13px 0 7px;color:#3440
 .btn{width:100%;border:0;border-radius:10px;padding:14px 16px;margin-top:18px;background:var(--green);color:white;font-size:15px;font-weight:800;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.secondary{background:#edf5f0;color:var(--green);border:1px solid #d6e9dc}.switchline{text-align:center;color:var(--muted);font-size:13px;margin:16px 0 0}.link{border:0;background:none;color:var(--green);font-weight:800;cursor:pointer}
 .notice{display:none;padding:12px 14px;border-radius:10px;margin:14px 0 0;font-size:13px;line-height:1.5}.notice.show{display:block}.notice.ok{background:#eaf8ef;color:#17633a}.notice.err{background:#fff0f0;color:#a3292f}.hidden{display:none!important}
 .dashboard{margin-top:20px}.member-id{font-size:23px;font-weight:900;color:var(--green);letter-spacing:.5px}.small{font-size:12px;color:var(--muted)}footer{text-align:center;color:#7b8794;font-size:12px;padding:25px}
+.avatar-row{display:flex;align-items:center;gap:14px;margin-bottom:8px}.avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;background:#e4efe8;border:3px solid var(--green);flex:none}
+.upload{display:inline-block;margin:0;padding:10px 14px;border-radius:9px;background:#edf5f0;color:var(--green);cursor:pointer;font-size:13px}
+.section{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}.section h3{font-size:19px}.item{border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:10px;font-size:14px;line-height:1.55}.item a{color:var(--green);font-weight:800}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.intro{min-height:auto}.hero{margin-top:34px}header{padding-bottom:50px}}
 @media(max-width:480px){.panel{padding:20px}.fieldrow{grid-template-columns:1fr}.pill{font-size:10px}}
 </style>
@@ -69,7 +72,10 @@ label{display:block;font-size:12px;font-weight:750;margin:13px 0 7px;color:#3440
 </div>
 <div id="memberArea" class="hidden">
 <h3>Welcome to UYD Youth Hub</h3><p class="sub">You are signed in. Your membership information is shown below.</p>
+<div class="avatar-row"><img id="avatar" class="avatar" alt="Your profile picture"><label class="upload" for="avatarInput">Add / change photo</label><input id="avatarInput" type="file" accept="image/*" class="hidden"></div>
 <div id="memberDetails" class="dashboard"></div>
+<div class="section"><h3>Events</h3><div id="eventList"></div></div>
+<div class="section"><h3>Education &amp; Opportunities</h3><div id="eduList"></div></div>
 <button class="btn secondary" id="signoutBtn" type="button">Sign out</button>
 <div id="memberMessage" class="notice" role="status"></div>
 </div>
@@ -196,9 +202,49 @@ function renderMember(user,record,error){
   if(record){content+=`<p class="small">Your membership ID</p><div class="member-id">${escapeHtml(record.membership_id||"Pending")}</div><p>${escapeHtml(record.full_name)} · ${escapeHtml(record.state)} · ${escapeHtml(record.lga)}</p><p class="small">Keep your membership ID safe. Your profile is linked to your account.</p>`}
   else {content+=`<p>Your account is active. Your member profile is not yet available.</p>`}
   $("memberDetails").innerHTML=content;
+  loadExtras(user);
   $("memberMessage").className="notice";
   if(error)showMemberMessage("Your account is signed in, but your member record could not be loaded: "+error,"err");
 }
+let memberId=null;
+const BLANK="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4" fill="#087443"/><path d="M4 22c1-10 15-10 16 0z" fill="#087443"/></svg>');
+async function loadExtras(user){
+  memberId=user.id;$("avatar").src=BLANK;
+  loadList("events","event_date","eventList","No upcoming events yet. Check back soon.");
+  loadList("education","deadline","eduList","No education opportunities posted yet. Check back soon.");
+  const {data}=await client.storage.from("avatars").createSignedUrl(user.id+"/avatar.jpg",3600);
+  if(data&&memberId===user.id)$("avatar").src=data.signedUrl;
+}
+async function loadList(table,dateField,target,empty){
+  const {data,error}=await client.from(table).select("*").order(dateField,{ascending:true,nullsFirst:false});
+  if(error||!data||!data.length){$(target).innerHTML=`<p class="small">${error?"This section is not available yet.":empty}</p>`;return}
+  $(target).innerHTML=data.map(r=>{
+    const info=[r.category,r[dateField]&&(dateField==="deadline"?"Deadline: ":"")+r[dateField],r.venue].filter(Boolean).map(escapeHtml).join(" · ");
+    const link=/^https?:\/\//i.test(r.link||"")?`<br><a href="${escapeHtml(r.link)}" target="_blank" rel="noopener">Open link</a>`:"";
+    return `<div class="item"><strong>${escapeHtml(r.title)}</strong>${info?`<br><span class="small">${info}</span>`:""}${r.details?`<br>${escapeHtml(r.details)}`:""}${link}</div>`;
+  }).join("");
+}
+// Shrink to a small square so uploads are quick on mobile data.
+async function squareJpeg(file){
+  const url=URL.createObjectURL(file),img=new Image();img.src=url;
+  try{
+    await img.decode();
+    const side=Math.min(img.naturalWidth,img.naturalHeight),c=document.createElement("canvas");c.width=c.height=512;
+    c.getContext("2d").drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,512,512);
+    return await new Promise(done=>c.toBlob(done,"image/jpeg",.85));
+  }finally{URL.revokeObjectURL(url)}
+}
+$("avatarInput").addEventListener("change",async e=>{
+  const file=e.target.files[0];if(!file||!memberId)return;
+  showMemberMessage("Uploading your photo...");
+  try{
+    const blob=await squareJpeg(file);
+    const {error}=await client.storage.from("avatars").upload(memberId+"/avatar.jpg",blob,{upsert:true,contentType:"image/jpeg"});
+    if(error)throw error;
+    $("avatar").src=URL.createObjectURL(blob);showMemberMessage("Your photo has been saved.");
+  }catch(err){showMemberMessage("Could not save the photo: "+(err.message||"please try another picture."),"err")}
+  e.target.value="";
+});
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("signupForm").addEventListener("submit",async e=>{
  e.preventDefault();const btn=$("signupBtn");btn.disabled=true;btn.textContent="Creating account...";
@@ -243,7 +289,7 @@ $("resetForm").addEventListener("submit",async e=>{
 $("signoutBtn").onclick=async()=>{
  const {error}=await client.auth.signOut();
  if(error){showMemberMessage(error.message,"err");return}
- $("loginForm").reset();$("memberArea").classList.add("hidden");$("authArea").classList.remove("hidden");setMode("login");
+ $("loginForm").reset();memberId=null;$("avatar").src=BLANK;$("memberArea").classList.add("hidden");$("authArea").classList.remove("hidden");setMode("login");
 };
 if(client){
  // Also fires once on page load with any saved session.
