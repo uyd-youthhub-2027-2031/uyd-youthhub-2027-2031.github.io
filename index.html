@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#087443">
+<meta name="theme-color" content="#0a100e">
 <title>UYD Youth Hub | Empowering Youth</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -26,6 +26,19 @@ label{display:block;font-size:12px;font-weight:750;margin:13px 0 7px;color:#3440
 .section{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}.section h3{font-size:19px}.item{border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:10px;font-size:14px;line-height:1.55}.item a{color:var(--green);font-weight:800}
 @media(max-width:800px){.layout{grid-template-columns:1fr}.intro{min-height:auto}.hero{margin-top:34px}header{padding-bottom:50px}}
 @media(max-width:480px){.panel{padding:20px}.fieldrow{grid-template-columns:1fr}.pill{font-size:10px}}
+/* dark app design */
+:root{--green:#19a866;--green2:#2bd184;--ink:#eef4f1;--muted:#9fb0aa;--line:#24342e;--bg:#0a100e}
+header{background:linear-gradient(135deg,#052b1c,#0a5c38 60%,#8a6a12)}
+.panel{background:#121b17;box-shadow:none}.intro{background:#0f2a1f}
+.tabs{background:#0a100e}.tab{color:var(--muted)}.tab.active{background:#1d2b25;color:var(--green2)}
+label{color:#c9d8d2}input,select{background:#0c1411;border-color:#2b3e36}
+.btn{background:#138a53}.secondary,.upload,.password-wrap .toggle-pw{background:#1d2b25;color:var(--green2);border-color:#2b3e36}
+.notice.ok{background:#10301f;color:#9ff0c4}.notice.err{background:#361518;color:#ffb3b7}
+.member-id,.link,.item a{color:var(--green2)}.avatar{background:#1d2b25}
+body.member header,body.member .intro{display:none}body.member header+main{margin-top:0;padding-top:18px}body.member .layout{display:block;max-width:560px;margin:auto}body.member footer{padding-bottom:110px}
+.bar{display:none;position:fixed;left:0;right:0;bottom:0;background:#0f1714;border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));justify-content:center;gap:4px;z-index:5}
+body.member .bar{display:flex}.bar button{flex:1;max-width:130px;border:0;background:none;color:var(--muted);font-weight:750;font-size:12px;padding:8px 2px;border-radius:10px;cursor:pointer}.bar button.active{background:#1d2b25;color:var(--green2)}
+.page{display:none}.page.active{display:block}#card{width:100%;border-radius:16px;margin-top:16px}
 </style>
 </head>
 <body>
@@ -72,16 +85,32 @@ label{display:block;font-size:12px;font-weight:750;margin:13px 0 7px;color:#3440
 </div>
 <div id="memberArea" class="hidden">
 <h3>Welcome to UYD Youth Hub</h3><p class="sub">You are signed in. Your membership information is shown below.</p>
+<div class="page active" id="page-home">
 <div class="avatar-row"><img id="avatar" class="avatar" alt="Your profile picture"><label class="upload" for="avatarInput">Add / change photo</label><input id="avatarInput" type="file" accept="image/*" class="hidden"></div>
 <div id="memberDetails" class="dashboard"></div>
-<div class="section"><h3>Events</h3><div id="eventList"></div></div>
-<div class="section"><h3>Education &amp; Opportunities</h3><div id="eduList"></div></div>
+<div id="cardArea" class="hidden"><img id="card" alt="Your membership card"><button class="btn" id="saveCard" type="button">Save membership card</button><p class="small">You can also press and hold the card to save it.</p></div>
+</div>
+<div class="page" id="page-details"><h3>My Details</h3><p class="sub">Optional. This helps us plan training and events in your area.</p>
+<form id="detailsForm">
+<label for="d_has_pvc">Do you have a PVC?</label><select id="d_has_pvc"><option value="">Choose</option><option>Yes</option><option>No</option></select>
+<label for="d_ward">Ward</label><input id="d_ward" maxlength="80">
+<label for="d_polling_unit">Polling unit</label><input id="d_polling_unit" maxlength="120">
+<label for="d_gender">Gender</label><select id="d_gender"><option value="">Choose</option><option>Male</option><option>Female</option></select>
+<label for="d_occupation">Occupation</label><input id="d_occupation" maxlength="80">
+<label for="d_education_level">Education level</label><select id="d_education_level"><option value="">Choose</option><option>Primary</option><option>Secondary</option><option>Diploma / NCE</option><option>Degree / HND</option><option>Postgraduate</option><option>Other</option></select>
+<label for="d_skills">Skills or training you want</label><input id="d_skills" maxlength="200" placeholder="e.g. ICT, tailoring, farming">
+<label style="display:flex;gap:10px;align-items:flex-start;line-height:1.5"><input id="d_consent" type="checkbox" required style="width:20px;height:20px;flex:none">I agree that the UYD Youth Hub team may keep and use these details to plan its programmes.</label>
+<button class="btn" id="detailsBtn" type="submit">Save my details</button></form></div>
+<div class="page" id="page-news"><h3>News</h3><div id="newsList"></div></div>
+<div class="page" id="page-events"><h3>Events</h3><div id="eventList"></div></div>
+<div class="page" id="page-edu"><h3>Education &amp; Opportunities</h3><div id="eduList"></div></div>
 <button class="btn secondary" id="signoutBtn" type="button">Sign out</button>
 <div id="memberMessage" class="notice" role="status"></div>
 </div>
 </section>
 </div>
 </main>
+<nav class="bar" aria-label="Member menu"><button type="button" class="active" data-page="home">Home</button><button type="button" data-page="details">My Details</button><button type="button" data-page="news">News</button><button type="button" data-page="events">Events</button><button type="button" data-page="edu">Education</button></nav>
 <footer>© <span id="year"></span> UYD Youth Hub. Empowering Youth. Building Leaders. Creating Opportunities.</footer>
 <script>
 const states = ["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","Federal Capital Territory","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"];
@@ -202,24 +231,70 @@ function renderMember(user,record,error){
   if(record){content+=`<p class="small">Your membership ID</p><div class="member-id">${escapeHtml(record.membership_id||"Pending")}</div><p>${escapeHtml(record.full_name)} · ${escapeHtml(record.state)} · ${escapeHtml(record.lga)}</p><p class="small">Keep your membership ID safe. Your profile is linked to your account.</p>`}
   else {content+=`<p>Your account is active. Your member profile is not yet available.</p>`}
   $("memberDetails").innerHTML=content;
+  memberRecord=record;document.body.classList.add("member");
   loadExtras(user);
   $("memberMessage").className="notice";
   if(error)showMemberMessage("Your account is signed in, but your member record could not be loaded: "+error,"err");
 }
-let memberId=null;
+let memberId=null,memberRecord=null,photo=null;
+function showPage(name){
+  document.querySelectorAll(".page").forEach(e=>e.classList.toggle("active",e.id==="page-"+name));
+  document.querySelectorAll(".bar button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll(".bar button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+const DETAILS=["has_pvc","ward","polling_unit","gender","occupation","education_level","skills"];
+let detailsFor=null;
+async function loadDetails(id){
+  if(detailsFor===id)return; // do not overwrite what the member is typing
+  detailsFor=id;$("detailsForm").reset();
+  const {data}=await client.from("member_details").select("*").eq("user_id",id).maybeSingle();
+  if(data&&memberId===id){DETAILS.forEach(k=>$("d_"+k).value=data[k]||"");$("d_consent").checked=true}
+}
+$("detailsForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(!memberId)return;const btn=$("detailsBtn");btn.disabled=true;
+  const row={user_id:memberId};DETAILS.forEach(k=>row[k]=$("d_"+k).value.trim()||null);
+  const {error}=await client.from("member_details").upsert(row);
+  btn.disabled=false;
+  showMemberMessage(error?"Could not save your details: "+error.message:"Your details have been saved.",error?"err":"ok");
+});
+function leaveMember(){detailsFor=null;$("detailsForm").reset();memberId=null;memberRecord=null;photo=null;document.body.classList.remove("member");$("avatar").src=BLANK;$("card").removeAttribute("src");$("cardArea").classList.add("hidden");showPage("home")}
+async function loadImage(blob){const url=URL.createObjectURL(blob),img=new Image();img.src=url;try{await img.decode();return img}finally{URL.revokeObjectURL(url)}}
+function drawCard(){
+  $("cardArea").classList.toggle("hidden",!memberRecord);if(!memberRecord)return;
+  const c=document.createElement("canvas");c.width=1012;c.height=638;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,1012,638);g.addColorStop(0,"#052b1c");g.addColorStop(.65,"#0a5c38");g.addColorStop(1,"#8a6a12");x.fillStyle=g;x.fillRect(0,0,1012,638);
+  const say=(text,px,py,size,color,weight=700,max=580)=>{x.fillStyle=color;x.font=weight+" "+size+"px system-ui,Arial,sans-serif";x.fillText(text,px,py,max)};
+  say("UYD YOUTH HUB",55,95,52,"#fff",800,900);say("MEMBERSHIP CARD",55,140,26,"#f0cf6a",700,900);
+  x.save();x.beginPath();x.arc(185,340,130,0,Math.PI*2);x.fillStyle="#1d2b25";x.fill();x.clip();
+  if(photo)x.drawImage(photo,55,210,260,260);x.restore();
+  if(!photo)say("No photo",125,350,30,"#9fb0aa");
+  say(memberRecord.full_name,360,290,46,"#fff",800);
+  say(memberRecord.lga+", "+memberRecord.state,360,345,32,"#cfe8db",500);
+  say("Member ID",360,425,26,"#f0cf6a");say(memberRecord.membership_id||"Pending",360,475,44,"#fff",800);
+  say("Empowering Youth. Building Leaders.",55,585,28,"#cfe8db",500,900);
+  $("card").src=c.toDataURL("image/png");
+}
+$("saveCard").addEventListener("click",async()=>{
+  const blob=await (await fetch($("card").src)).blob(),file=new File([blob],"UYD membership card.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}return}
+  const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download=file.name;link.click();
+});
 const BLANK="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4" fill="#087443"/><path d="M4 22c1-10 15-10 16 0z" fill="#087443"/></svg>');
 async function loadExtras(user){
-  memberId=user.id;$("avatar").src=BLANK;
+  memberId=user.id;photo=null;$("avatar").src=BLANK;drawCard();
+  loadDetails(user.id);
+  loadList("news","created_at","newsList","No news yet. Check back soon.");
   loadList("events","event_date","eventList","No upcoming events yet. Check back soon.");
   loadList("education","deadline","eduList","No education opportunities posted yet. Check back soon.");
-  const {data}=await client.storage.from("avatars").createSignedUrl(user.id+"/avatar.jpg",3600);
-  if(data&&memberId===user.id)$("avatar").src=data.signedUrl;
+  const {data}=await client.storage.from("avatars").download(user.id+"/avatar.jpg");
+  if(data&&memberId===user.id){$("avatar").src=URL.createObjectURL(data);photo=await loadImage(data);drawCard()}
 }
 async function loadList(table,dateField,target,empty){
-  const {data,error}=await client.from(table).select("*").order(dateField,{ascending:true,nullsFirst:false});
+  const {data,error}=await client.from(table).select("*").order(dateField,{ascending:table!=="news",nullsFirst:false});
   if(error||!data||!data.length){$(target).innerHTML=`<p class="small">${error?"This section is not available yet.":empty}</p>`;return}
   $(target).innerHTML=data.map(r=>{
-    const info=[r.category,r[dateField]&&(dateField==="deadline"?"Deadline: ":"")+r[dateField],r.venue].filter(Boolean).map(escapeHtml).join(" · ");
+    const info=[r.category,r[dateField]&&(dateField==="deadline"?"Deadline: ":"")+String(r[dateField]).slice(0,10),r.venue].filter(Boolean).map(escapeHtml).join(" · ");
     const link=/^https?:\/\//i.test(r.link||"")?`<br><a href="${escapeHtml(r.link)}" target="_blank" rel="noopener">Open link</a>`:"";
     return `<div class="item"><strong>${escapeHtml(r.title)}</strong>${info?`<br><span class="small">${info}</span>`:""}${r.details?`<br>${escapeHtml(r.details)}`:""}${link}</div>`;
   }).join("");
@@ -241,7 +316,7 @@ $("avatarInput").addEventListener("change",async e=>{
     const blob=await squareJpeg(file);
     const {error}=await client.storage.from("avatars").upload(memberId+"/avatar.jpg",blob,{upsert:true,contentType:"image/jpeg"});
     if(error)throw error;
-    $("avatar").src=URL.createObjectURL(blob);showMemberMessage("Your photo has been saved.");
+    $("avatar").src=URL.createObjectURL(blob);photo=await loadImage(blob);drawCard();showMemberMessage("Your photo has been saved.");
   }catch(err){showMemberMessage("Could not save the photo: "+(err.message||"please try another picture."),"err")}
   e.target.value="";
 });
@@ -274,6 +349,7 @@ $("forgotBtn").onclick=async()=>{
  if(error)showMessage(error.message,"err");else showMessage("Password reset instructions have been sent if this email is registered.");
 };
 function showReset(){
+ leaveMember();
  recovering=true;
  $("memberArea").classList.add("hidden");$("authArea").classList.remove("hidden");
  document.querySelector(".tabs").classList.add("hidden");
@@ -289,7 +365,7 @@ $("resetForm").addEventListener("submit",async e=>{
 $("signoutBtn").onclick=async()=>{
  const {error}=await client.auth.signOut();
  if(error){showMemberMessage(error.message,"err");return}
- $("loginForm").reset();memberId=null;$("avatar").src=BLANK;$("memberArea").classList.add("hidden");$("authArea").classList.remove("hidden");setMode("login");
+ $("loginForm").reset();leaveMember();$("memberArea").classList.add("hidden");$("authArea").classList.remove("hidden");setMode("login");
 };
 if(client){
  // Also fires once on page load with any saved session.
