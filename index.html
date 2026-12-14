@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0a100e">
 <title>UYD Youth Hub | Empowering Youth</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--green:#087443;--green2:#0b8b52;--navy:#102b4e;--red:#c83d43;--ink:#17212b;--muted:#667085;--line:#e5e9ee;--bg:#f4f7f6}
@@ -39,25 +40,55 @@ body.member header,body.member .intro{display:none}body.member header+main{margi
 .bar{display:none;position:fixed;left:0;right:0;bottom:0;background:#0f1714;border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));justify-content:center;gap:4px;z-index:5}
 body.member .bar{display:flex}.bar button{flex:1;max-width:130px;border:0;background:none;color:var(--muted);font-weight:750;font-size:12px;padding:8px 2px;border-radius:10px;cursor:pointer}.bar button.active{background:#1d2b25;color:var(--green2)}
 .page{display:none}.page.active{display:block}#card{width:100%;border-radius:16px;margin-top:16px}
+.top{display:flex;align-items:center;gap:13px;margin-bottom:18px}.top img{width:58px;height:58px}.top small{display:block;color:var(--muted)}.top b{font-size:21px;color:var(--green2)}
+.box{background:#1d2a25;border:1px solid #2b3e36;border-radius:20px;padding:18px;margin-bottom:14px}.pts{font-size:36px;font-weight:900;margin:6px 0 2px}.track{height:8px;border-radius:8px;background:#0c1411;overflow:hidden;margin:12px 0 8px}.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#138a53,#6fe0a8)}
+.share{background:#f1f6f4;color:#10231b}.share .small{color:#4c6158}.code{margin:12px 0;padding:17px 6px;text-align:center;border-radius:13px;background:linear-gradient(90deg,#0c5434,#36a874);color:#fff;font-weight:900;letter-spacing:3px}
+.two{display:flex;gap:10px}.two .btn{margin-top:0}
+.rank{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:9px;font-size:14px}
+body.member header+main{margin-bottom:0}body.member .panel{border:0;background:none;padding:0}
+.bar button svg{display:block;width:22px;height:22px;margin:0 auto 4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html{scroll-behavior:smooth}header nav{padding-right:84px}.pill{display:none}
+#langBtn{position:absolute;top:18px;right:14px;z-index:9;border:1px solid #ffffff66;background:#0006;color:#fff;border-radius:30px;padding:8px 14px;font-weight:800;font-size:12px;cursor:pointer}
+.cta{display:inline-block;margin-top:22px;background:#fff;color:#0a5c38;font-weight:900;text-decoration:none;padding:14px 30px;border-radius:30px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}.feat{background:#ffffff0f;border:1px solid #ffffff1f;border-radius:14px;padding:14px;font-size:13px;line-height:1.5}.feat b{display:block;color:#6fe0a8;font-size:14px;margin-bottom:4px}
+.steps{line-height:2;padding-left:20px;margin:0}.layout>.intro{order:2}@media(min-width:801px){.layout>.intro{order:0}}
+/* front page */
+header{background:#08131a;padding:0}header nav{background:#fff;color:#10231b;padding:14px max(16px,calc((100% - 1100px)/2));padding-right:max(150px,calc((100% - 1100px)/2 + 140px));min-height:78px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:22px;line-height:1}.logo i{display:grid;place-items:center;width:46px;height:46px;border-radius:4px 22px 4px 22px;background:#0a7a48;color:#fff;font-style:normal;font-size:27px}.logo small{display:block;font-size:10px;letter-spacing:2px;margin-top:4px}
+#signinIcon{width:42px;height:42px;border-radius:50%;border:2px solid #d9e2de;background:#fff;color:#10231b;cursor:pointer;padding:8px}#signinIcon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#langBtn{top:19px;right:max(14px,calc((100% - 1100px)/2));display:flex;gap:2px;padding:4px;background:#fff;border:2px solid #d9e2de}#langBtn b{padding:6px 10px;border-radius:20px;color:#10231b}#langBtn[data-lang=en] b:first-child,#langBtn[data-lang=ha] b:last-child{background:#12283f;color:#fff}
+body.member #langBtn{background:#1d2a25;border-color:#2b3e36}body.member #langBtn b{color:#eef4f1}
+/* hero.jpg in the same folder shows here automatically */
+.hero{max-width:none;margin:0;min-height:430px;display:flex;align-items:flex-end;background:linear-gradient(180deg,#08131a22,#08131acc 75%,#08131a),url(hero.jpg) center/cover,linear-gradient(140deg,#0c5434,#12283f)}
+.heroin,.under{width:100%;max-width:1100px;margin:0 auto;padding:0 20px}.hero h1{margin:14px 0 8px;font-size:clamp(44px,12vw,76px);font-weight:900;letter-spacing:-1px}.hero h1 span,.hero h1 em{display:block;font-style:normal}.hero h1 em{color:#7fd69a}.hero .eyebrow{color:#d6dc5a;letter-spacing:4px}
+.under{padding-bottom:56px}.under p{color:#dbe5e1;line-height:1.7;max-width:650px}.under .cta{display:block;text-align:center;max-width:420px;margin-top:14px;background:#2f8f4e;color:#fff;font-size:17px;padding:17px}.under .cta.wa{background:#25d366;color:#062b16}.under .cta.hidden{display:none}
+body.member main{margin-top:0;padding-top:72px}
+#menuBtn,#signinIcon{width:42px;height:42px;border-radius:12px;border:2px solid #d9e2de;background:#fff;color:#10231b;cursor:pointer;padding:8px;vertical-align:middle}#signinIcon{border-radius:50%}
+#menuBtn svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}.tools{display:flex;gap:8px}
+header nav{padding-right:max(132px,calc((100% - 1100px)/2 + 124px))}.logo{font-size:19px}.logo i{width:40px;height:40px;font-size:23px}.logo small{letter-spacing:1px}
+#menu a{display:block;background:#fff;color:#10231b;font-weight:900;font-size:22px;text-decoration:none;padding:16px 20px;border-top:1px solid #e0e8e4}
+#verified{padding:14px 20px;background:#d8f5e3;color:#0d4a2c;font-weight:800;text-align:center}#verified.bad{background:#ffe1e1;color:#8c1c22}
+#verified.hidden,#menu.hidden,#memberCount.hidden{display:none}#memberCount{text-align:center;max-width:420px;font-weight:800;color:#d6dc5a}
+#programmes{max-width:1100px;margin:0 auto;padding:30px 18px 58px}#programmes h2{margin:0 0 6px;font-size:28px}details{border:1px solid var(--line);background:#121b17;border-radius:14px;padding:15px;margin-top:10px}summary{cursor:pointer;font-weight:850}summary b{color:var(--green2);margin-right:8px}details p{color:var(--muted);margin:10px 0 0;line-height:1.6}
+body.member #programmes{display:none}
 </style>
 </head>
 <body>
-<header>
-<nav><div class="brand">UYD YOUTH HUB<small>YOUTH • LEADERSHIP • OPPORTUNITY</small></div><div class="pill">A platform for young people</div></nav>
-<div class="hero"><div class="eyebrow">EMPOWERING THE NEXT GENERATION</div><h1>Empowering Youth. Building Leaders. Creating Opportunities.</h1><p>A community platform for youth engagement, leadership development, skills acquisition, entrepreneurship, education and meaningful community participation.</p></div>
+<header id="top">
+<nav><div class="logo"><i>U</i><div>UYD<small>YOUTH HUB</small></div></div>
+<div class="tools"><button type="button" id="signinIcon" aria-label="Sign in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-8 15-8 16 0"/></svg></button><button type="button" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></nav>
+<div id="menu" class="hidden"><a href="#top">Home</a><a href="#programmes">Programmes</a><a href="#authArea">Join now</a></div>
+<div id="verified" class="hidden" role="status"></div>
+<div class="hero"><div class="heroin"><div class="eyebrow">GANJUWA / DARAZO · 2027</div><h1><span>Empowering Youth.</span> <em>Building Leaders.</em></h1></div></div>
+<div class="under"><p>A community platform for youth engagement, leadership development, skills acquisition, entrepreneurship, education and meaningful community participation.</p><a class="cta" href="#authArea">Join now</a><p id="memberCount" class="hidden"></p><a id="waBtn" class="cta wa hidden" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
 </header>
+<section id="programmes"><h2>Our Programmes</h2><details><summary><b>01</b> <span>Leadership</span></summary><p>Leadership and personal development</p></details><details><summary><b>02</b> <span>Digital skills</span></summary><p>Digital skills and entrepreneurship</p></details><details><summary><b>03</b> <span>Education and talent</span></summary><p>Education, sports and talent development</p></details><details><summary><b>04</b> <span>Community</span></summary><p>Community engagement and volunteer opportunities</p></details></section>
+<button type="button" id="langBtn" aria-label="Change language"><b>EN</b><b>HA</b></button>
 <main>
 <div class="layout">
-<section class="panel intro">
-<div><h2>Your future. Your community. Your opportunity.</h2><p>Join the UYD Youth Hub community to connect, learn, develop your skills and take part in opportunities that support positive change.</p></div>
-<div class="points">
-<div class="point"><span class="dot"></span><span>Leadership and personal development</span></div>
-<div class="point"><span class="dot"></span><span>Digital skills and entrepreneurship</span></div>
-<div class="point"><span class="dot"></span><span>Education, sports and talent development</span></div>
-<div class="point"><span class="dot"></span><span>Community engagement and volunteer opportunities</span></div>
-</div>
-<p class="small" style="color:#c4d2df;margin-top:28px">UYD Youth Hub is a youth-focused initiative associated with Hon. Arc. Usman Ya’u Darazo.</p>
-</section>
+<section class="panel intro"><div><h2>What you get</h2><div class="cards"><div class="feat"><b>Membership card</b><span>Get your own ID and digital card.</span></div><div class="feat"><b>News &amp; Events</b><span>Know what is happening first.</span></div><div class="feat"><b>Education</b><span>Find training and opportunities.</span></div><div class="feat"><b>Invite friends</b><span>Earn points and grow the community.</span></div></div>
+<h2 style="margin-top:26px">How to join</h2><ol class="steps"><li>Create your account</li><li>Sign in</li><li>Get your membership card</li></ol></div>
+<p class="small" style="color:#c4d2df;margin-top:22px">UYD Youth Hub is a youth-focused initiative associated with Hon. Arc. Usman Ya’u Darazo.</p></section>
 <section class="panel">
 <div id="authArea">
 <div class="tabs"><button class="tab active" id="signupTab" type="button">Create account</button><button class="tab" id="loginTab" type="button">Sign in</button></div>
@@ -84,33 +115,38 @@ body.member .bar{display:flex}.bar button{flex:1;max-width:130px;border:0;backgr
 <div id="message" class="notice" role="status"></div>
 </div>
 <div id="memberArea" class="hidden">
-<h3>Welcome to UYD Youth Hub</h3><p class="sub">You are signed in. Your membership information is shown below.</p>
 <div class="page active" id="page-home">
-<div class="avatar-row"><img id="avatar" class="avatar" alt="Your profile picture"><label class="upload" for="avatarInput">Add / change photo</label><input id="avatarInput" type="file" accept="image/*" class="hidden"></div>
-<div id="memberDetails" class="dashboard"></div>
-<div id="cardArea" class="hidden"><img id="card" alt="Your membership card"><button class="btn" id="saveCard" type="button">Save membership card</button><p class="small">You can also press and hold the card to save it.</p></div>
+<div class="top"><img id="avatarTop" class="avatar" alt=""><div><small id="hello">Welcome</small><b>UYD Youth Hub</b></div></div>
+<div class="box"><span class="small">YOUR POINTS</span><div class="pts" id="points">0 pts</div><div id="tier">Bronze level</div><div class="track"><i id="progress"></i></div><span class="small" id="next"></span></div>
+<div class="box share" id="shareBox"><strong>Invite your friends</strong><br><span class="small">You get 10 points for each friend who registers with your link.</span><div class="code" id="myCode"></div><div class="two"><button class="btn" id="shareBtn" type="button">Share</button><button class="btn secondary" id="copyBtn" type="button">Copy link</button></div></div>
+<h3>News</h3><div id="newsList"></div>
 </div>
-<div class="page" id="page-details"><h3>My Details</h3><p class="sub">Optional. This helps us plan training and events in your area.</p>
-<form id="detailsForm">
-<label for="d_has_pvc">Do you have a PVC?</label><select id="d_has_pvc"><option value="">Choose</option><option>Yes</option><option>No</option></select>
+<div class="page" id="page-board"><h3>Top Inviters</h3><p class="sub">Members who have invited the most friends.</p><div id="boardList"></div></div>
+<div class="page" id="page-events"><h3>Events</h3><div id="eventList"></div></div>
+<div class="page" id="page-edu"><h3>Education &amp; Opportunities</h3><div id="eduList"></div></div>
+<div class="page" id="page-profile"><h3>Profile</h3>
+<div id="cardArea" class="hidden"><img id="card" alt="Your membership card"><button class="btn" id="saveCard" type="button">Save / share my card</button></div>
+<div id="posterArea" class="section"><h3>My Supporter Poster</h3><p class="sub">Add your photo, then save your poster and post it on WhatsApp.</p><img id="poster" alt="Your supporter poster" style="width:100%;border-radius:16px"><button class="btn" id="savePoster" type="button">Save / share my poster</button></div>
+<div class="avatar-row" style="margin-top:18px"><img id="avatar" class="avatar" alt="Your profile picture"><label class="upload" for="avatarInput">Add / change photo</label><input id="avatarInput" type="file" accept="image/*" class="hidden"></div>
+<div id="memberDetails" class="dashboard"></div>
+<div class="section"><h3>My Details</h3><p class="sub">Optional. This helps us plan training and events in your area.</p><form id="detailsForm">
+<label for="d_has_pvc">Do you have a PVC?</label><select id="d_has_pvc"><option value="">Choose</option><option value="Yes">Yes</option><option value="No">No</option></select>
 <label for="d_ward">Ward</label><input id="d_ward" maxlength="80">
 <label for="d_polling_unit">Polling unit</label><input id="d_polling_unit" maxlength="120">
-<label for="d_gender">Gender</label><select id="d_gender"><option value="">Choose</option><option>Male</option><option>Female</option></select>
+<label for="d_gender">Gender</label><select id="d_gender"><option value="">Choose</option><option value="Male">Male</option><option value="Female">Female</option></select>
 <label for="d_occupation">Occupation</label><input id="d_occupation" maxlength="80">
-<label for="d_education_level">Education level</label><select id="d_education_level"><option value="">Choose</option><option>Primary</option><option>Secondary</option><option>Diploma / NCE</option><option>Degree / HND</option><option>Postgraduate</option><option>Other</option></select>
+<label for="d_education_level">Education level</label><select id="d_education_level"><option value="">Choose</option><option value="Primary">Primary</option><option value="Secondary">Secondary</option><option value="Diploma / NCE">Diploma / NCE</option><option value="Degree / HND">Degree / HND</option><option value="Postgraduate">Postgraduate</option><option value="Other">Other</option></select>
 <label for="d_skills">Skills or training you want</label><input id="d_skills" maxlength="200" placeholder="e.g. ICT, tailoring, farming">
 <label style="display:flex;gap:10px;align-items:flex-start;line-height:1.5"><input id="d_consent" type="checkbox" required style="width:20px;height:20px;flex:none">I agree that the UYD Youth Hub team may keep and use these details to plan its programmes.</label>
 <button class="btn" id="detailsBtn" type="submit">Save my details</button></form></div>
-<div class="page" id="page-news"><h3>News</h3><div id="newsList"></div></div>
-<div class="page" id="page-events"><h3>Events</h3><div id="eventList"></div></div>
-<div class="page" id="page-edu"><h3>Education &amp; Opportunities</h3><div id="eduList"></div></div>
 <button class="btn secondary" id="signoutBtn" type="button">Sign out</button>
+</div>
 <div id="memberMessage" class="notice" role="status"></div>
 </div>
 </section>
 </div>
 </main>
-<nav class="bar" aria-label="Member menu"><button type="button" class="active" data-page="home">Home</button><button type="button" data-page="details">My Details</button><button type="button" data-page="news">News</button><button type="button" data-page="events">Events</button><button type="button" data-page="edu">Education</button></nav>
+<nav class="bar" aria-label="Member menu"><button type="button" class="active" data-page="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button><button type="button" data-page="board"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M12 20V4M19 20v-6"/></svg>Board</button><button type="button" data-page="events"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Events</button><button type="button" data-page="edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v6c3 3 9 3 12 0v-6"/></svg>Learn</button><button type="button" data-page="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-8 15-8 16 0"/></svg>Profile</button></nav>
 <footer>© <span id="year"></span> UYD Youth Hub. Empowering Youth. Building Leaders. Creating Opportunities.</footer>
 <script>
 const states = ["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","Federal Capital Territory","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"];
@@ -237,6 +273,81 @@ function renderMember(user,record,error){
   if(error)showMemberMessage("Your account is signed in, but your member record could not be loaded: "+error,"err");
 }
 let memberId=null,memberRecord=null,photo=null;
+const HA={"YOUTH • LEADERSHIP • OPPORTUNITY": "MATASA • SHUGABANCI • DAMA", "EMPOWERING THE NEXT GENERATION": "ƘARFAFA MATASAN GOBE", "Empowering Youth. Building Leaders. Creating Opportunities.": "Ƙarfafa Matasa. Gina Shugabanni. Samar da Dama.", "A community platform for youth engagement, leadership development, skills acquisition, entrepreneurship, education and meaningful community participation.": "Dandali na al'umma domin haɗa kan matasa, koyon shugabanci, sana'o'i, kasuwanci, ilimi da ci gaban al'umma.", "Join now": "Shiga yanzu", "Programmes": "Shirye-shirye", "Our Programmes": "Shirye-shiryenmu", "Leadership": "Shugabanci", "Leadership and personal development": "Koyon shugabanci da ci gaban kai", "Digital skills": "Fasahar zamani", "Digital skills and entrepreneurship": "Fasahar zamani da kasuwanci", "Education and talent": "Ilimi da baiwa", "Education, sports and talent development": "Ilimi, wasanni da bunƙasa baiwa", "Community": "Al'umma", "Community engagement and volunteer opportunities": "Aikin al'umma da damar sa-kai", "My Supporter Poster": "Fostar goyon bayana", "Add your photo, then save your poster and post it on WhatsApp.": "Saka hotonka, sannan ka ajiye fostar ka wallafa a WhatsApp.", "Save / share my poster": "Ajiye / aika fostana","Empowering Youth.":"Ƙarfafa Matasa.","Building Leaders.":"Gina Shugabanni.","Chat on WhatsApp":"Yi magana ta WhatsApp", "What you get": "Abin da za ka samu", "Membership card": "Katin mamba", "Get your own ID and digital card.": "Samu lambar mamba da katinka na waya.", "News & Events": "Labarai da Taruka", "Know what is happening first.": "Ka fara sanin abin da ke faruwa.", "Education": "Ilimi", "Find training and opportunities.": "Nemo horo da damammaki.", "Invite friends": "Gayyaci abokai", "Earn points and grow the community.": "Samu maki ka bunƙasa ƙungiya.", "How to join": "Yadda ake shiga", "Create your account": "Buɗe asusunka", "Sign in": "Shiga", "Get your membership card": "Karɓi katin mambanka", "UYD Youth Hub is a youth-focused initiative associated with Hon. Arc. Usman Ya’u Darazo.": "UYD Youth Hub shiri ne na matasa mai alaƙa da Hon. Arc. Usman Ya’u Darazo.", "Create account": "Buɗe asusu", "Register with your email address and create a secure password.": "Yi rajista da imel ɗinka, sannan ka ƙirƙiri kalmar sirri mai ƙarfi.", "Full name": "Cikakken suna", "Enter your full name": "Rubuta cikakken sunanka", "Phone number": "Lambar waya", "Gmail / Email address": "Gmail / Adireshin imel", "State": "Jiha", "Select state": "Zaɓi jiha", "Local Government Area": "Ƙaramar Hukuma", "Select a state first": "Fara zaɓar jiha", "Select your LGA": "Zaɓi ƙaramar hukumarka", "Type your LGA": "Rubuta ƙaramar hukumarka", "Password": "Kalmar sirri", "Confirm password": "Tabbatar da kalmar sirri", "At least 8 characters": "Aƙalla haruffa 8", "Re-enter your password": "Sake rubuta kalmar sirri", "Show": "Nuna", "Hide": "Ɓoye", "Already registered?": "Ka riga ka yi rajista?", "Welcome back": "Barka da dawowa", "Sign in to access your UYD Youth Hub membership.": "Shiga domin ganin mambancinka na UYD Youth Hub.", "Email address": "Adireshin imel", "Your password": "Kalmar sirrinka", "Forgot password?": "Ka manta kalmar sirri?", "New to UYD Youth Hub?": "Sabo ne a UYD Youth Hub?", "Create an account": "Buɗe asusu", "Creating account...": "Ana buɗe asusu...", "Signing in...": "Ana shiga...", "Your passwords do not match.": "Kalmomin sirrin ba su yi daidai ba.", "Welcome": "Barka da zuwa", "YOUR POINTS": "MAKINKA", "Invite your friends": "Gayyaci abokanka", "You get 10 points for each friend who registers with your link.": "Za ka samu maki 10 ga duk abokin da ya yi rajista ta hanyar link ɗinka.", "Share": "Aika", "Copy link": "Kwafi link", "News": "Labarai", "No news yet. Check back soon.": "Babu labari tukuna. Ka sake dubawa.", "Top Inviters": "Waɗanda suka fi gayyata", "Members who have invited the most friends.": "Mambobin da suka fi gayyatar abokai.", "No invitations yet. Be the first!": "Babu gayyata tukuna. Ka zama na farko!", "Events": "Taruka", "No upcoming events yet. Check back soon.": "Babu taro tukuna. Ka sake dubawa.", "Education & Opportunities": "Ilimi da Damammaki", "No education opportunities posted yet. Check back soon.": "Babu damar karatu tukuna. Ka sake dubawa.", "Open link": "Buɗe link", "Profile": "Bayanai", "Save / share my card": "Ajiye / aika katina", "Add / change photo": "Saka / canza hoto", "Your membership ID": "Lambar mambanka", "Keep your membership ID safe. Your profile is linked to your account.": "Ka adana lambar mambanka. Tana haɗe da asusunka.", "My Details": "Ƙarin bayanaina", "Optional. This helps us plan training and events in your area.": "Ba dole ba ne. Zai taimaka mana wajen shirya horo da taruka a yankinku.", "Do you have a PVC?": "Kana da katin zaɓe (PVC)?", "Choose": "Zaɓa", "Yes": "Eh", "No": "A'a", "Ward": "Mazaɓa (Ward)", "Polling unit": "Rumfar zaɓe", "Gender": "Jinsi", "Male": "Namiji", "Female": "Mace", "Occupation": "Sana'a", "Education level": "Matakin ilimi", "Primary": "Firamare", "Secondary": "Sakandare", "Degree / HND": "Digiri / HND", "Postgraduate": "Gaba da digiri", "Other": "Wani", "Skills or training you want": "Sana'a ko horon da kake so", "I agree that the UYD Youth Hub team may keep and use these details to plan its programmes.": "Na yarda tawagar UYD Youth Hub su ajiye kuma su yi amfani da waɗannan bayanai wajen tsara shirye-shiryensu.", "Save my details": "Ajiye bayanaina", "Sign out": "Fita", "Home": "Gida", "Board": "Jerin", "Learn": "Ilimi", "Your details have been saved.": "An ajiye bayananka.", "Your photo has been saved.": "An ajiye hotonka."};
+let lang="en";try{lang=localStorage.getItem("uydLang")||"en"}catch(e){}
+const LEVELS={Bronze:"Tagulla",Silver:"Azurfa",Gold:"Zinariya",Platinum:"Platinum"};
+function tr(en){
+  const t=en.trim().replace(/\s+/g," ");let m,out=HA[t];
+  if(!out&&(m=t.match(/^Welcome, (.+)$/)))out="Barka da zuwa, "+m[1];
+  if(!out&&(m=t.match(/^(\w+) level$/))&&LEVELS[m[1]])out="Matakin "+LEVELS[m[1]];
+  if(!out&&(m=t.match(/^(\d+) \/ (\d+) points to (\w+)$/)))out=m[1]+" / "+m[2]+" maki zuwa "+LEVELS[m[3]];
+  if(!out&&(m=t.match(/^(\d+) pts$/)))out="Maki "+m[1];
+  return out?en.match(/^\s*/)[0]+out+en.match(/\s*$/)[0]:en;
+}
+function swap(obj,key,store){
+  const now=obj[key];if(now!==store.shown)store.en=now;
+  const next=lang==="ha"?tr(store.en):store.en;store.shown=next;if(now!==next)obj[key]=next;
+}
+function translate(root){
+  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n=root.nodeType===3?root:walk.nextNode();
+  while(n){if(!n.parentElement||!n.parentElement.closest("script,style,#langBtn"))swap(n,"nodeValue",n._t||(n._t={}));n=walk.nextNode()}
+  if(root.querySelectorAll)root.querySelectorAll("[placeholder]").forEach(e=>swap(e,"placeholder",e._p||(e._p={})));
+}
+function applyLang(){document.documentElement.lang=lang;$("langBtn").dataset.lang=lang;translate(document.body)}
+$("langBtn").addEventListener("click",()=>{lang=lang==="ha"?"en":"ha";try{localStorage.setItem("uydLang",lang)}catch(e){}applyLang()});
+new MutationObserver(list=>list.forEach(r=>{if(r.type==="characterData")translate(r.target);else r.addedNodes.forEach(translate)})).observe(document.body,{subtree:true,childList:true,characterData:true});
+applyLang();
+$("signinIcon").addEventListener("click",()=>{setMode("login");$("authArea").scrollIntoView()});
+// Put the office WhatsApp number here, e.g. "2348012345678", to show the button.
+const WHATSAPP="";
+if(WHATSAPP){$("waBtn").href="https://wa.me/"+WHATSAPP;$("waBtn").classList.remove("hidden")}
+$("menuBtn").addEventListener("click",()=>{const open=$("menu").classList.toggle("hidden");$("menuBtn").setAttribute("aria-expanded",String(!open))});
+$("menu").addEventListener("click",()=>{$("menu").classList.add("hidden");$("menuBtn").setAttribute("aria-expanded","false")});
+(async()=>{
+  if(!client)return;
+  try{
+    const {data}=await client.rpc("member_count");
+    if(Number(data)>=10){$("memberCount").textContent=Number(data).toLocaleString()+" registered members";$("memberCount").classList.remove("hidden")}
+    const q=new URLSearchParams(location.search);
+    if(q.get("verify")){
+      const {data:rows,error}=await client.rpc("verify_card",{code:q.get("ref")||""});
+      const box=$("verified"),r=rows&&rows[0];
+      box.textContent=error?"We could not check this card now. Please try again.":r?"Valid UYD member card: "+r.masked_name+" · "+r.lga:"This card number was not found.";
+      box.classList.remove("hidden");box.classList.toggle("bad",!r);
+    }
+  }catch(e){}
+})();
+function setAvatar(src){$("avatar").src=src;$("avatarTop").src=src}
+// Invitation code from a friend's link, remembered until sign-up.
+let invitedBy="";
+try{const q=new URLSearchParams(location.search).get("ref");if(q&&/^UYD-\d{4}-\d{3,8}$/.test(q))localStorage.setItem("uydRef",q);invitedBy=localStorage.getItem("uydRef")||""}catch(e){invitedBy=new URLSearchParams(location.search).get("ref")||""}
+const inviteLink=()=>location.origin+location.pathname+"?ref="+encodeURIComponent(memberRecord.membership_id);
+function qrCanvas(text){if(!window.QRCode)return null;const d=document.createElement("div");new QRCode(d,{text,width:200,height:200});return d.querySelector("canvas")}
+async function loadPoints(){
+  $("shareBox").classList.toggle("hidden",!memberRecord);
+  $("myCode").textContent=memberRecord?memberRecord.membership_id:"";
+  if(memberRecord)$("hello").textContent="Welcome, "+String(memberRecord.full_name).split(" ")[0];
+  const id=memberId,{data,error}=await client.rpc("my_invites");if(id!==memberId)return;
+  const pts=error?0:Number(data)*10,levels=[["Bronze",0],["Silver",50],["Gold",200],["Platinum",500]];
+  let i=0;while(i<levels.length-1&&pts>=levels[i+1][1])i++;
+  const up=levels[i+1];
+  $("points").textContent=pts+" pts";$("tier").textContent=levels[i][0]+" level";
+  $("progress").style.width=(up?Math.round(pts/up[1]*100):100)+"%";
+  $("next").textContent=up?pts+" / "+up[1]+" points to "+up[0]:"Highest level reached";
+}
+async function loadBoard(){
+  const {data,error}=await client.rpc("top_inviters");
+  $("boardList").innerHTML=!error&&data&&data.length?data.map((r,i)=>`<div class="rank"><span><b>${i+1}.</b> ${escapeHtml(r.first_name)} · ${escapeHtml(r.lga)}</span><b>${Number(r.invites)*10} pts</b></div>`).join(""):'<p class="small">No invitations yet. Be the first!</p>';
+}
+$("shareBtn").addEventListener("click",async()=>{
+  const data={title:"UYD Youth Hub",text:"Join me on UYD Youth Hub",url:inviteLink()};
+  if(navigator.share){try{await navigator.share(data)}catch(e){}return}
+  $("copyBtn").click();
+});
+$("copyBtn").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(inviteLink());showMemberMessage("Your invitation link is copied.")}
+  catch(e){showMemberMessage("Your link: "+inviteLink())}
+});
 function showPage(name){
   document.querySelectorAll(".page").forEach(e=>e.classList.toggle("active",e.id==="page-"+name));
   document.querySelectorAll(".bar button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
@@ -258,10 +369,10 @@ $("detailsForm").addEventListener("submit",async e=>{
   btn.disabled=false;
   showMemberMessage(error?"Could not save your details: "+error.message:"Your details have been saved.",error?"err":"ok");
 });
-function leaveMember(){detailsFor=null;$("detailsForm").reset();memberId=null;memberRecord=null;photo=null;document.body.classList.remove("member");$("avatar").src=BLANK;$("card").removeAttribute("src");$("cardArea").classList.add("hidden");showPage("home")}
+function leaveMember(){detailsFor=null;$("detailsForm").reset();memberId=null;memberRecord=null;photo=null;document.body.classList.remove("member");setAvatar(BLANK);$("hello").textContent="Welcome";$("points").textContent="0 pts";$("card").removeAttribute("src");$("poster").removeAttribute("src");$("cardArea").classList.add("hidden");showPage("home")}
 async function loadImage(blob){const url=URL.createObjectURL(blob),img=new Image();img.src=url;try{await img.decode();return img}finally{URL.revokeObjectURL(url)}}
 function drawCard(){
-  $("cardArea").classList.toggle("hidden",!memberRecord);if(!memberRecord)return;
+  $("cardArea").classList.toggle("hidden",!memberRecord);$("posterArea").classList.toggle("hidden",!memberRecord);if(!memberRecord)return;
   const c=document.createElement("canvas");c.width=1012;c.height=638;const x=c.getContext("2d");
   const g=x.createLinearGradient(0,0,1012,638);g.addColorStop(0,"#052b1c");g.addColorStop(.65,"#0a5c38");g.addColorStop(1,"#8a6a12");x.fillStyle=g;x.fillRect(0,0,1012,638);
   const say=(text,px,py,size,color,weight=700,max=580)=>{x.fillStyle=color;x.font=weight+" "+size+"px system-ui,Arial,sans-serif";x.fillText(text,px,py,max)};
@@ -272,23 +383,44 @@ function drawCard(){
   say(memberRecord.full_name,360,290,46,"#fff",800);
   say(memberRecord.lga+", "+memberRecord.state,360,345,32,"#cfe8db",500);
   say("Member ID",360,425,26,"#f0cf6a");say(memberRecord.membership_id||"Pending",360,475,44,"#fff",800);
-  say("Empowering Youth. Building Leaders.",55,585,28,"#cfe8db",500,900);
+  say("Empowering Youth. Building Leaders.",55,585,28,"#cfe8db",500,640);
+  const qr=qrCanvas(inviteLink()+"&verify=1");if(qr){x.fillStyle="#fff";x.fillRect(775,395,190,190);x.drawImage(qr,785,405,170,170)}
   $("card").src=c.toDataURL("image/png");
+  drawPoster();
 }
-$("saveCard").addEventListener("click",async()=>{
-  const blob=await (await fetch($("card").src)).blob(),file=new File([blob],"UYD membership card.png",{type:"image/png"});
+function drawPoster(){
+  const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,700,1350);g.addColorStop(0,"#0c5434");g.addColorStop(.6,"#08131a");g.addColorStop(1,"#12283f");x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  x.textAlign="center";
+  const say=(t,y,size,color,weight=800)=>{x.fillStyle=color;x.font=weight+" "+size+"px system-ui,Arial,sans-serif";x.fillText(t,540,y,960)};
+  say("UYD YOUTH HUB",105,44,"#d6dc5a");
+  x.save();x.beginPath();x.arc(540,465,300,0,Math.PI*2);x.fillStyle="#1d2b25";x.fill();x.clip();
+  if(photo)x.drawImage(photo,240,165,600,600);x.restore();
+  x.lineWidth=14;x.strokeStyle="#7fd69a";x.beginPath();x.arc(540,465,300,0,Math.PI*2);x.stroke();
+  if(!photo)say("Add your photo",480,44,"#9fb0aa",500);
+  say("I'M WITH UYD",915,112,"#fff",900);
+  say(memberRecord.full_name,1005,52,"#7fd69a");
+  say(memberRecord.lga+" · "+memberRecord.state,1065,36,"#cfe8db",500);
+  say("Join me:",1200,32,"#d6dc5a",600);say("uyd-youthhub-2027-2031.github.io",1260,42,"#fff");
+  $("poster").src=c.toDataURL("image/png");
+}
+async function shareImage(img,name){
+  const blob=await (await fetch(img.src)).blob(),file=new File([blob],name,{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){}return}
-  const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download=file.name;link.click();
-});
+  const link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download=name;link.click();
+}
+$("saveCard").addEventListener("click",()=>shareImage($("card"),"UYD membership card.png"));
+$("savePoster").addEventListener("click",()=>shareImage($("poster"),"UYD supporter poster.png"));
 const BLANK="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4" fill="#087443"/><path d="M4 22c1-10 15-10 16 0z" fill="#087443"/></svg>');
 async function loadExtras(user){
-  memberId=user.id;photo=null;$("avatar").src=BLANK;drawCard();
+  memberId=user.id;photo=null;setAvatar(BLANK);drawCard();
+  loadPoints();loadBoard();
   loadDetails(user.id);
   loadList("news","created_at","newsList","No news yet. Check back soon.");
   loadList("events","event_date","eventList","No upcoming events yet. Check back soon.");
   loadList("education","deadline","eduList","No education opportunities posted yet. Check back soon.");
   const {data}=await client.storage.from("avatars").download(user.id+"/avatar.jpg");
-  if(data&&memberId===user.id){$("avatar").src=URL.createObjectURL(data);photo=await loadImage(data);drawCard()}
+  if(data&&memberId===user.id){setAvatar(URL.createObjectURL(data));photo=await loadImage(data);drawCard()}
 }
 async function loadList(table,dateField,target,empty){
   const {data,error}=await client.from(table).select("*").order(dateField,{ascending:table!=="news",nullsFirst:false});
@@ -316,7 +448,7 @@ $("avatarInput").addEventListener("change",async e=>{
     const blob=await squareJpeg(file);
     const {error}=await client.storage.from("avatars").upload(memberId+"/avatar.jpg",blob,{upsert:true,contentType:"image/jpeg"});
     if(error)throw error;
-    $("avatar").src=URL.createObjectURL(blob);photo=await loadImage(blob);drawCard();showMemberMessage("Your photo has been saved.");
+    setAvatar(URL.createObjectURL(blob));photo=await loadImage(blob);drawCard();showMemberMessage("Your photo has been saved.");
   }catch(err){showMemberMessage("Could not save the photo: "+(err.message||"please try another picture."),"err")}
   e.target.value="";
 });
@@ -327,7 +459,7 @@ $("signupForm").addEventListener("submit",async e=>{
  if(password!==confirm){showMessage("Your passwords do not match.","err");btn.disabled=false;btn.textContent="Create account";return}
  try{
   if(!client) throw new Error(OFFLINE);
-  const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name,phone,state,lga},emailRedirectTo:window.location.href.split("#")[0]}});
+  const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name,phone,state,lga,ref:invitedBy},emailRedirectTo:window.location.href.split("#")[0]}});
   if(error)throw error;
   if(data.user&&data.user.identities&&data.user.identities.length===0){showMessage("This email is already registered. Please sign in or use Forgot password.","err")}
   else if(data.session&&data.user){showMessage("Account created. Your member profile is being prepared.");await completeMemberRecord(data.user)}
